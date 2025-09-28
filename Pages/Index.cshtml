@@ -1,0 +1,41 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "URL Shortener";
+}
+
+<h2>Сокращатель ссылок</h2>
+
+<form method="post">
+    <input type="text" name="LongUrl" placeholder="Введите длинный URL" class="form-control" />
+    <button type="submit" class="btn btn-primary mt-2">Сократить</button>
+</form>
+
+<table class="table mt-4">
+    <thead>
+    <tr>
+        <th>Длинный URL</th>
+        <th>Сокращенный URL</th>
+        <th>Дата создания</th>
+        <th>Переходы</th>
+        <th>Управление</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var url in Model.Urls)
+    {
+        <tr>
+            <td>@url.LongUrl</td>
+            <td><a href="/@url.ShortCode">@url.ShortCode</a></td>
+            <td>@url.CreatedAt</td>
+            <td>@url.Clicks</td>
+            <td>
+                <form method="post" asp-page-handler="Delete" asp-route-id="@url.Id" style="display:inline;">
+                    <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
